@@ -1,7 +1,10 @@
 // App.jsx
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+
+// Context Providers
 import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { SearchProvider } from "./contexts/SearchContext";
 
 // Layouts
 import AuthLayout from './layouts/AuthLayout';
@@ -51,17 +54,21 @@ function App() {
                     {/* Protected Routes - dengan layout dashboard */}
                     <Route path="/dashboard" element={
                         <ProtectedRoute>
-                            <DashboardLayout>
-                                <Dashboard />
-                            </DashboardLayout>
+                            <SearchProvider>
+                                <DashboardLayout>
+                                    <Dashboard />
+                                </DashboardLayout>
+                            </SearchProvider>
                         </ProtectedRoute>
                     } />
 
                     <Route path="/projects" element={
                         <ProtectedRoute>
+                            <SearchProvider>
                             <DashboardLayout>
                                 <Projects />
                             </DashboardLayout>
+                            </SearchProvider>
                         </ProtectedRoute>
                     } />
                     

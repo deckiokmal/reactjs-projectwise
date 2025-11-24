@@ -1,5 +1,6 @@
 // components/Topbar.jsx
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { useSearch } from "../contexts/SearchContext";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
     faBell, 
@@ -7,13 +8,13 @@ import {
     faSignOutAlt, 
     faSun, 
     faMoon,
-    faRobot,
     faBolt
 } from '@fortawesome/free-solid-svg-icons';
 import { useAuth } from '../contexts/AuthContext';
 
 const Topbar = () => {
     const { user, logout } = useAuth();
+    const { searchQuery, setSearchQuery } = useSearch();
     const [darkMode, setDarkMode] = useState(false);
     const [isSearchFocused, setIsSearchFocused] = useState(false);
 
@@ -32,6 +33,11 @@ const Topbar = () => {
         document.documentElement.classList.toggle('dark', newDarkMode);
     };
 
+    const handleSearch = (e) => {
+        e.preventDefault();
+        console.log("Searching:", searchQuery);
+    };
+
     const handleLogout = () => {
         logout();
     };
@@ -47,22 +53,29 @@ const Topbar = () => {
                     {/* Search Bar */}
                     <div className="flex-1 max-w-lg">
                         <div className={`relative transition-all duration-300 ${isSearchFocused ? 'scale-105' : ''}`}>
-                            <input
-                                type="text"
-                                placeholder="Search..."
-                                className="w-full pl-12 pr-4 py-3 bg-white/50 dark:bg-gray-800/50 border border-gray-300/50 dark:border-gray-600/50 rounded-2xl focus:outline-none focus:ring-4 focus:ring-blue-500/20 dark:focus:ring-blue-400/20 backdrop-blur-sm transition-all duration-300 placeholder-gray-500 dark:placeholder-gray-400 text-gray-900 dark:text-white"
-                                onFocus={() => setIsSearchFocused(true)}
-                                onBlur={() => setIsSearchFocused(false)}
-                            />
+                            <form onSubmit={ handleSearch }>
+                                <input
+                                    type="text"
+                                    placeholder="Search..."
+                                    className="w-full pl-12 pr-4 py-3 bg-white/50 dark:bg-gray-800/50 border border-gray-300/50 dark:border-gray-600/50 rounded-2xl focus:outline-none focus:ring-4 focus:ring-blue-500/20 dark:focus:ring-blue-400/20 backdrop-blur-sm transition-all duration-300 placeholder-gray-500 dark:placeholder-gray-400 text-gray-900 dark:text-white"
+                                    onFocus={() => setIsSearchFocused(true)}
+                                    onBlur={() => setIsSearchFocused(false)}
+                                    value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                                />
                             <FontAwesomeIcon 
                                 icon={faSearch} 
                                 className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 text-lg"
-                            />
+                                />
                             <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                                    <button type="submit" className="search-button">
                                 <kbd className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-500 dark:text-gray-400">
                                     ⌘K
                                 </kbd>
+                        
+                    </button>
                             </div>
+                            </form>
                         </div>
                     </div>
                 </div>
