@@ -3,11 +3,11 @@ import { NavLink, useLocation } from "react-router-dom";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 // React Icons
-import { MdMenuOpen, MdOutlineDashboard } from "react-icons/md";
-import { FaProductHunt } from "react-icons/fa";
+import { MdMenuOpen, MdOutlineDashboard, MdOutlineAnalytics } from "react-icons/md";
+import { FaProductHunt, FaBriefcase, FaHandsHelping } from "react-icons/fa";
 import { TbReportSearch } from "react-icons/tb";
-import { IoLogoBuffer } from "react-icons/io";
 import { CiSettings } from "react-icons/ci";
+import { AiOutlineBulb } from "react-icons/ai";
 
 // FontAwesome Icons
 import {
@@ -17,10 +17,12 @@ import {
 // Sidebar Menu Config
 const sidebarMenu = [
   { icon: <MdOutlineDashboard size={30} />, label: 'Dashboard', path: '/dashboard' },
-  { icon: <FaProductHunt size={30} />, label: 'Projects', path: '/projects' },
+  { icon: <FaBriefcase size={30} />, label: 'Projects', path: '/projects' },
+  { icon: <TbReportSearch size={30} />, label: 'BANT Analysis', path: '/bant' },
   { icon: <FaProductHunt size={30} />, label: 'Products', path: '/products' },
-  { icon: <TbReportSearch size={30} />, label: 'BANT Analysis', path: '/analysis' },
-  { icon: <IoLogoBuffer size={30} />, label: 'Log', path: '/log' },
+  { icon: <FaHandsHelping size={30} />, label: 'Vendor Management', path: '/vendors' },
+  { icon: <AiOutlineBulb size={30} />, label: 'AI Analysis', path: '/aianalysis' },
+  { icon: <MdOutlineAnalytics size={30} />, label: 'Report', path: '/reports' },
   { icon: <CiSettings size={30} />, label: 'Settings', path: '/settings' }
 ];
 
